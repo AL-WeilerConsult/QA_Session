@@ -104,7 +104,7 @@ table Fakt_movies
 		queryGroup: '1 - Final Tables'
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\AngelinaLeib\weilerconsult.de\Steffen Weiler - 01_Austausch Weilerconsult\Power BI & KI Kurs\Downloadordner Power BI & KI Kurs\movies.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("C:\Users\AngelinaLeib\OneDrive - weilerconsult.de\Dateien von Steffen Weiler - 01_Austausch Weilerconsult\Power BI & KI Kurs\Downloadordner Power BI & KI Kurs\03 - Daten\movies.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Replaced Value" = Table.ReplaceValue(#"Promoted Headers",".",",",Replacer.ReplaceText,{"Vote_Average"}),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"Vote_Average", type number}, {"Vote_Count", Int64.Type}}),
